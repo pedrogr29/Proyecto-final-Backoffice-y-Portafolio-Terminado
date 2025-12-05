@@ -1,4 +1,25 @@
+/* Variables de diseño globales */
+:root {
+  --font-main: "Poppins", system-ui, sans-serif;
 
+  /* Colores base */
+  --color-bg-main: #020617;
+  --color-surface: rgba(15, 23, 42, 0.95);
+  --color-surface-strong: rgba(15, 23, 42, 0.98);
+
+  --color-border-soft: rgba(148, 163, 184, 0.4);
+  --color-border-strong: rgba(148, 163, 184, 0.55);
+
+  --color-text-main: #e5e7eb;
+  --color-text-muted: #9ca3af;
+
+  --color-primary: #38bdf8;
+  --color-secondary: #22c55e;
+
+  --color-link: #38bdf8;
+}
+
+/* Estilos base */
 * {
   margin: 0;
   padding: 0;
@@ -6,15 +27,16 @@
 }
 
 body {
-  font-family: "Poppins", system-ui, sans-serif;
-  color: #e5e7eb;
+  font-family: var(--font-main);
+  color: var(--color-text-main);
   background:
     radial-gradient(circle at 0% 0%, #22c55e33 0, transparent 55%),
     radial-gradient(circle at 100% 100%, #38bdf833 0, transparent 55%),
-    linear-gradient(135deg, #020617, #020617);
+    linear-gradient(135deg, var(--color-bg-main), var(--color-bg-main));
+  scroll-behavior: smooth;
 }
 
-/* ---------- Navegación superior ---------- */
+/* Navegación superior */
 
 .top-nav {
   position: sticky;
@@ -24,8 +46,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 0.7rem 2.2rem;
-  background: rgba(15, 23, 42, 0.98);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+  background: var(--color-surface-strong);
+  border-bottom: 1px solid var(--color-border-soft);
   backdrop-filter: blur(10px);
 }
 
@@ -42,8 +64,8 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: linear-gradient(135deg, #38bdf8, #22c55e);
-  color: #020617;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-bg-main);
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -68,7 +90,7 @@ body {
   color: #ffffff;
 }
 
-/* ---------- HERO ---------- */
+/* HERO */
 
 .hero {
   display: grid;
@@ -85,7 +107,7 @@ body {
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #22c55e;
+  color: var(--color-secondary);
   margin-bottom: 0.6rem;
 }
 
@@ -96,14 +118,14 @@ body {
 }
 
 .hero-text h1 span {
-  background: linear-gradient(135deg, #38bdf8, #22c55e);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
   -webkit-background-clip: text;
   color: transparent;
 }
 
 .hero-description {
   font-size: 0.95rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   margin-bottom: 1.5rem;
 }
 
@@ -112,8 +134,8 @@ body {
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
   border: none;
-  background: linear-gradient(135deg, #38bdf8, #22c55e);
-  color: #020617;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-bg-main);
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -129,9 +151,9 @@ body {
 
 .hero-panel {
   align-self: center;
-  background: rgba(15, 23, 42, 0.92);
+  background: var(--color-surface);
   border-radius: 1rem;
-  border: 1px solid rgba(148, 163, 184, 0.55);
+  border: 1px solid var(--color-border-strong);
   padding: 1.3rem 1.5rem;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
 }
@@ -151,7 +173,7 @@ body {
   margin-bottom: 0.25rem;
 }
 
-/* ---------- Sección proyectos ---------- */
+/* Sección proyectos */
 
 main {
   padding: 0 2.5rem 3rem;
@@ -159,9 +181,9 @@ main {
 
 .projects-section {
   margin-top: 1rem;
-  background: rgba(15, 23, 42, 0.95);
+  background: var(--color-surface);
   border-radius: 1.2rem;
-  border: 1px solid rgba(148, 163, 184, 0.55);
+  border: 1px solid var(--color-border-strong);
   padding: 1.6rem 1.8rem 1.9rem;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85);
 }
@@ -181,7 +203,7 @@ main {
 
 .projects-header p {
   font-size: 0.85rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   max-width: 480px;
 }
 
@@ -189,14 +211,14 @@ main {
   background: transparent;
   border-radius: 999px;
   border: 1px dashed #64748b;
-  color: #e5e7eb;
+  color: var(--color-text-main);
   padding: 0.55rem 1.1rem;
   font-size: 0.8rem;
   cursor: pointer;
 }
 
 .btn-secondary:hover {
-  border-color: #e5e7eb;
+  border-color: var(--color-text-main);
 }
 
 /* Grid de proyectos */
@@ -204,34 +226,58 @@ main {
 .projects-grid {
   margin-top: 0.6rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 320px));
+  gap: 1.3rem;
+  justify-content: flex-start;
 }
 
 .loading-msg,
 .error-msg {
   font-size: 0.9rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
 .error-msg {
   color: #f97373;
 }
 
-/* Tarjeta */
+.no-projects {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
 
+/* Tarjeta de proyecto */
 .project-card {
-  background: rgba(15, 23, 42, 0.98);
+  background: var(--color-surface-strong);
   border-radius: 0.9rem;
   border: 1px solid rgba(148, 163, 184, 0.5);
-  padding: 1rem 1rem 0.9rem;
+  padding: 0.9rem 0.9rem 0.8rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
   transition: 0.18s;
+  max-width: 320px;
+  margin: 0;
 }
 
 .project-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.9);
+}
+
+/* Imagen / portada del proyecto */
+.project-image {
+  width: min(100%, 360px);
+  aspect-ratio: 16 / 9;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  margin: 0 auto 0.8rem;
+  background: #020617;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .project-card h3 {
@@ -242,7 +288,7 @@ main {
 .project-card small {
   display: block;
   font-size: 0.72rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
 .project-card p {
@@ -251,29 +297,42 @@ main {
   color: #d1d5db;
 }
 
+/* Tecnologías y enlaces */
 .project-meta {
   margin-top: 0.6rem;
   display: flex;
   justify-content: space-between;
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
-.project-link {
-  margin-top: 0.6rem;
-  font-size: 0.8rem;
+.project-tech {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
 }
 
-.project-link a {
-  color: #38bdf8;
+.project-links {
+  margin-top: 0.7rem;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.project-link-btn {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
   text-decoration: none;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  color: var(--color-link);
 }
 
-.project-link a:hover {
-  text-decoration: underline;
+.project-link-btn:hover {
+  background: rgba(148, 163, 184, 0.1);
 }
 
-/* ---------- Sobre mí ---------- */
+/* Sobre mí */
 
 .about-section {
   margin-top: 2.4rem;
@@ -281,9 +340,9 @@ main {
 
 .about-card {
   max-width: 720px;
-  background: rgba(15, 23, 42, 0.9);
+  background: var(--color-surface);
   border-radius: 1rem;
-  border: 1px solid rgba(148, 163, 184, 0.55);
+  border: 1px solid var(--color-border-strong);
   padding: 1.4rem 1.6rem 1.6rem;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8);
 }
@@ -298,7 +357,7 @@ main {
   margin-bottom: 0.4rem;
 }
 
-/* ---------- Contacto ---------- */
+/* Contacto */
 
 .contact-section {
   margin-top: 2.4rem;
@@ -310,7 +369,7 @@ main {
 
 .contact-section p {
   font-size: 0.88rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   margin-bottom: 0.8rem;
 }
 
@@ -321,7 +380,7 @@ main {
 }
 
 .contact-item {
-  background: rgba(15, 23, 42, 0.9);
+  background: var(--color-surface);
   border-radius: 0.9rem;
   border: 1px solid rgba(148, 163, 184, 0.5);
   padding: 0.9rem 1rem;
@@ -333,7 +392,7 @@ main {
 }
 
 .contact-item a {
-  color: #38bdf8;
+  color: var(--color-link);
   text-decoration: none;
   font-size: 0.85rem;
 }
@@ -342,16 +401,16 @@ main {
   text-decoration: underline;
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 
 .main-footer {
   padding: 1rem 2.5rem 1.3rem;
   text-align: center;
   font-size: 0.76rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 
 @media (max-width: 800px) {
   .hero {
@@ -366,5 +425,4 @@ main {
   .top-nav {
     padding: 0.6rem 1.1rem;
   }
-
 }
